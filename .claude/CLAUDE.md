@@ -35,13 +35,24 @@ This is a **React Router v7 SSR** application (not Next.js). The framework is Re
 - `build/client/` — static assets served to browsers
 - `build/server/` — Node.js server entry
 
+### Root layout
+
+`app/root.tsx` is the global layout shell. It exports:
+- `links` — loads Inter font from Google Fonts
+- `Layout` — wraps every page with `<html>`, `<head>`, `<Scripts>`, etc.
+- `App` — renders `<Outlet />` for child routes
+- `ErrorBoundary` — catches unhandled errors and 404s app-wide
+
 ### Deployment
 
-A `Dockerfile` is included for containerized deployment using the built-in React Router server.
-
-See @README for project overview and @package.json for available npm commands for this project.
+A `Dockerfile` is included for containerized deployment using the built-in React Router server (`react-router-serve`), which listens on port 3000.
 
 ## Code style
 
 - Use ES modules (`import`/`export`), not CommonJS (`require`)
 - Destructure imports when possible (e.g. `import { foo } from 'bar'`)
+- Tailwind theme tokens (fonts, colors, spacing) go inside `@theme {}` in `app/app.css` — there is no `tailwind.config.js`
+
+## Testing & linting
+
+No test runner or linter is configured. `npm run typecheck` (React Router typegen + `tsc`) is the only static-analysis step.
